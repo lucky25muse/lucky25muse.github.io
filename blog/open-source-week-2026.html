@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My first Open Source Week: a site, a tool, and a first pull request — lucky25muse</title>
+<meta name="description" content="What I shipped during MLH Global Hack Week Open Source Week 2026: a GitHub Pages portfolio, the link-scout tool, the Introduction to GitHub course, and my first open source pull request.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="hero">
+  <h1><a href="../index.html" style="color:inherit;text-decoration:none;">lucky25muse</a></h1>
+  <nav>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#blog">Blog</a>
+    <a href="https://github.com/lucky25muse">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<article class="post">
+  <h1>My first Open Source Week: a site, a tool, and a first pull request</h1>
+  <p><time datetime="2026-12-07">December 7, 2026</time> · MLH Global Hack Week: Open Source Week</p>
+
+  <p>This week I joined <strong>MLH Global Hack Week: Open Source Week</strong> with one goal:
+  stop only <em>using</em> open source and start <em>shipping</em> in the open. I set myself a
+  simple rule for every challenge — real artifacts, real links, nothing staged. Here is what
+  came out of it.</p>
+
+  <h2>1. A portfolio site on GitHub Pages</h2>
+  <p>The site you are reading right now is the first deliverable. It is plain HTML, CSS and
+  JavaScript — no framework, no build step — hosted on GitHub Pages from the
+  <a href="https://github.com/lucky25muse/lucky25muse.github.io">lucky25muse.github.io</a>
+  repository. The project list on the home page is not hard-coded: it loads live from the
+  public GitHub REST API, so it stays current on its own. Building it taught me the Pages
+  deployment model end to end — push to <code>main</code>, and the site is live.</p>
+
+  <h2>2. An open source tool: link-scout</h2>
+  <p>While writing the site's README I kept wondering whether my documentation links were
+  still valid. So I built the tool I wanted:
+  <a href="https://github.com/lucky25muse/link-scout">link-scout</a>, a zero-dependency
+  Markdown link checker in pure Python. It flags relative file links whose targets are
+  missing, and with <code>--online</code> it verifies external URLs too. It exits non-zero
+  on broken links, so it can gate a CI job.</p>
+  <p>My favourite moment: running link-scout on its own README flagged the example links in
+  my documentation as broken. The fix — ignoring links inside code spans and fenced blocks —
+  made the tool genuinely better, and it now has a regression test. Dogfooding works.</p>
+
+  <h2>3. Learning GitHub properly</h2>
+  <p>I also worked through GitHub's
+  <a href="https://github.com/lucky25muse/introduction-to-github">Introduction to GitHub</a>
+  Skills course — branches, commits, pull requests and merges — and set up a
+  <a href="https://github.com/lucky25muse/lucky25muse">profile README</a> so visitors know
+  what I build. The course workflow (branch → commit → PR → merge) is exactly the loop I
+  then used for my first real contribution.</p>
+
+  <h2>4. My first pull request to someone else's project</h2>
+  <p>For a first contribution I looked for a small, well-scoped "good first issue". I found
+  one in <a href="https://github.com/DenimPatel/eisenmatrix-calendar">eisenmatrix-calendar</a>,
+  a local-first Eisenhower-matrix calendar app: its README said MIT, but there was no
+  <code>LICENSE</code> file, so GitHub treated the project as unlicensed. My pull request
+  adds the standard MIT license text and links it from the README — a two-file change that
+  makes the project's stated license legally effective. Small, but real: it fixes a problem
+  the maintainer had already filed and described.</p>
+
+  <h2>What I learned</h2>
+  <p>Three things. First, <strong>scope is kindness</strong>: a tiny, well-described PR that
+  closes a filed issue is worth more than a sprawling one. Second, <strong>verify, then
+  claim</strong>: every artifact this week was checked — tests run, links scouted, the site
+  loaded — before I called it done. Third, <strong>writing it down is part of shipping</strong>:
+  this post, the READMEs, and the profile page are how the work becomes findable.</p>
+  <p>Next up: keep link-scout maintained, answer its first discussions, and find a second
+  project to contribute to. If you are reading this during a hack week of your own — pick
+  the smallest real thing, ship it, and write about it. It counts.</p>
+</article>
+</main>
+
+<footer>
+  <p>Built with plain HTML/CSS/JS · Hosted on GitHub Pages · Source:
+  <a href="https://github.com/lucky25muse/lucky25muse.github.io">lucky25muse/lucky25muse.github.io</a></p>
+</footer>
+</body>
+</html>
